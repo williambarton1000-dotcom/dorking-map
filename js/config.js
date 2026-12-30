@@ -25,13 +25,7 @@ window.MAP_START = {
 
 window.BASEMAPS = {
   // Keyless vector tiles from OpenFreeMap (OpenStreetMap data)
-  map: { label: 'Map', style: 'https://tiles.openfreemap.org/styles/liberty' },
-  // Keyless Esri World Imagery, drawn as a raster layer over the map style
-  satellite: {
-    label: 'Satellite',
-    tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-    attribution: 'Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community'
-  }
+  map: { label: 'Map', style: 'https://tiles.openfreemap.org/styles/liberty' }
 };
 
 /* Icons are simple inline SVG paths (24×24 viewBox), so they render everywhere. */

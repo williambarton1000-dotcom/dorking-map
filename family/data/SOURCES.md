@@ -50,7 +50,6 @@ Club and class details continue to come from each group’s own website, or from
 ## Map tiles and geocoding
 
 - Map style: OpenFreeMap Liberty; data © OpenStreetMap contributors ([ODbL](https://opendatacommons.org/licenses/odbl/)).
-- Satellite imagery: Esri World Imagery.
 - Nominatim / OpenStreetMap for a few playgroup venues, with a postcodes.io fallback for postcode centroids.
 
 

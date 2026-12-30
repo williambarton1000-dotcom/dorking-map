@@ -661,24 +661,6 @@
     updateLegendCounts();
   }
 
-  function addSatellite() {
-    var sat = window.BASEMAPS.satellite;
-    if (map.getSource('sat')) return;
-    map.addSource('sat', { type: 'raster', tiles: sat.tiles, tileSize: 256, maxzoom: 19, attribution: sat.attribution });
-    map.addLayer({ id: 'sat', type: 'raster', source: 'sat', layout: { visibility: 'none' } });
-  }
-  function setBasemap(kind) {
-    if (!map.getLayer('sat')) return;
-    map.setLayoutProperty('sat', 'visibility', kind === 'satellite' ? 'visible' : 'none');
-    document.querySelectorAll('.bm-btn').forEach(function (b) {
-      b.classList.toggle('on', b.getAttribute('data-bm') === kind);
-    });
-    document.body.classList.toggle('is-sat', kind === 'satellite');
-  }
-  document.querySelectorAll('.bm-btn').forEach(function (b) {
-    b.addEventListener('click', function () { setBasemap(b.getAttribute('data-bm')); });
-  });
-
   var legend = document.getElementById('legend');
   function setLegend(open) {
     legend.classList.toggle('open', open);
@@ -703,7 +685,6 @@
   buildSendChip();
 
   map.on('load', function () {
-    addSatellite();
     var jobs = LAYERS.filter(function (l) { return !l.comingSoon; }).map(function (layer) {
       return loadCsv(layer.file).then(function (rows) { addMarkers(layer, rows); })
         .catch(function (err) { console.warn('Layer failed:', layer.name, err); });
@@ -723,7 +704,7 @@
       map.on('zoomend', recluster);
       document.body.classList.add('ready');
       window.__dorking = {
-        map: map, state: state, setBasemap: setBasemap, setLegend: setLegend,
+        map: map, state: state, setLegend: setLegend,
         openPlace: openPlace, recluster: recluster, tellUsHref: tellUsHref,
         setTellUsLink: setTellUsLink, setAgeFilter: setAgeFilter,
         setDayFilter: setDayFilter, setInclusiveFilter: setInclusiveFilter,

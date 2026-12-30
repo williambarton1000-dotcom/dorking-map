@@ -1,12 +1,7 @@
 window.MAP_PROVIDER = { library: 'maplibre', mapboxToken: '' };
 window.MAP_START = { center: [-0.333, 51.232], zoom: 12.4 };
 window.BASEMAPS = {
-  map: { label: 'Map', style: 'https://tiles.openfreemap.org/styles/liberty' },
-  satellite: {
-    label: 'Satellite',
-    tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-    attribution: 'Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community'
-  }
+  map: { label: 'Map', style: 'https://tiles.openfreemap.org/styles/liberty' }
 };
 window.ICONS = {
   office: '<path d="M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/>',

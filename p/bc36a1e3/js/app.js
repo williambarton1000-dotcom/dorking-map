@@ -365,12 +365,6 @@
     window.addEventListener('resize', function () {
       if (!isMobile()) showLegend(true);
     });
-    document.querySelectorAll('.bm-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        document.querySelectorAll('.bm-btn').forEach(function (b) { b.classList.toggle('on', b === btn); });
-        setBasemap(btn.getAttribute('data-bm'));
-      });
-    });
     var search = document.getElementById('place-search');
     var results = document.getElementById('search-results');
     if (search) {
@@ -394,34 +388,6 @@
       });
       document.addEventListener('click', function (e) {
         if (!e.target.closest('.search-wrap')) results.hidden = true;
-      });
-    }
-  }
-
-  var currentBm = 'map';
-  function setBasemap(kind) {
-    if (kind === currentBm) return;
-    currentBm = kind;
-    if (kind === 'satellite') {
-      if (!map.getSource('sat')) {
-        var sat = BASEMAPS.satellite;
-        map.addSource('sat', { type: 'raster', tiles: sat.tiles, tileSize: 256, maxzoom: 19, attribution: sat.attribution });
-        map.addLayer({ id: 'sat-layer', type: 'raster', source: 'sat' });
-      } else {
-        map.setLayoutProperty('sat-layer', 'visibility', 'visible');
-      }
-      // hide liberty layers
-      map.getStyle().layers.forEach(function (l) {
-        if (l.id !== 'sat-layer' && l.type !== 'raster') {
-          try { map.setLayoutProperty(l.id, 'visibility', 'none'); } catch (e) {}
-        }
-      });
-    } else {
-      if (map.getLayer('sat-layer')) map.setLayoutProperty('sat-layer', 'visibility', 'none');
-      map.getStyle().layers.forEach(function (l) {
-        if (l.id !== 'sat-layer') {
-          try { map.setLayoutProperty(l.id, 'visibility', 'visible'); } catch (e) {}
-        }
       });
     }
   }

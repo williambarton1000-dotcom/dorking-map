@@ -12,12 +12,7 @@ window.MAP_START = {
 };
 
 window.BASEMAPS = {
-  map: { label: 'Map', style: 'https://tiles.openfreemap.org/styles/liberty' },
-  satellite: {
-    label: 'Satellite',
-    tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-    attribution: 'Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community'
-  }
+  map: { label: 'Map', style: 'https://tiles.openfreemap.org/styles/liberty' }
 };
 
 window.ICONS = {
